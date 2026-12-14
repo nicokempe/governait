@@ -4,7 +4,19 @@ import { parse } from 'yaml'
 import { investigations } from '../shared/investigations.ts'
 
 const output = path => readFileSync('.output/public/' + path, 'utf8')
-const { entries, sections, subjects } = JSON.parse(output('research.json'))
+const { entries, sections, subjects, blueprint, investigations: publicQuestions } = JSON.parse(output('research.json'))
+const order = blueprint.flatMap(chapter => chapter.paths)
+const proposed = entries.filter(entry => entry.proposal || entry.path.startsWith('/blueprint/'))
+assert.deepEqual([...order].sort(), proposed.map(item => item.path).sort(), 'Each proposal must appear exactly once')
+assert.ok(blueprint.every(chapter => chapter.paths.length), 'Empty Blueprint chapter')
+assert.deepEqual(publicQuestions, investigations.map(issue => ({
+  ...issue, path: entries.find(entry => entry.path === issue.path)?.path ?? null,
+})))
+for (const question of publicQuestions) {
+  if (!question.path) continue
+  assert.ok(order.includes(question.path), 'Missing proposal for #' + question.id)
+  assert.equal(entries.find(item => item.path === question.path).subject, question.subject)
+}
 const sitemap = output('sitemap.xml')
 const robots = output('robots.txt')
 const origin = new URL(robots.match(/Sitemap: (https:\/\/\S+)/)?.[1]).origin
@@ -62,6 +74,12 @@ function checkSchema(html, path, entry) {
     assert.equal(page.mainEntity['@id'], list['@id'], path)
     const linked = entries.filter(item => path === '/' || item.path.startsWith(path + '/') || (path === '/blueprint' && item.proposal))
     assert.equal(list.numberOfItems, linked.length, path)
+    if (path === '/blueprint') {
+      assert.deepEqual(list.itemListElement.map(item => item.item), order.map(route => origin + route))
+      assert.ok(blueprint.every(chapter => html.includes('id="' + chapter.id + '"')), 'Missing chapter')
+      const body = html.split('<main id="main">')[1].split('</main>')[0]
+      assert.deepEqual([...body.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)].map(match => match[1]).filter(href => order.includes(href)), order)
+    }
     assert.deepEqual(list.itemListElement.map(item => item.item).sort(), linked.map(item => origin + item.path).sort(), path)
     for (const [index, item] of list.itemListElement.entries()) {
       assert.equal(item.position, index + 1, path)
@@ -92,6 +110,14 @@ for (const path of routes) {
     }
   }
   if (!entry) continue
+  const position = order.indexOf(path)
+  if (position >= 0) {
+    const sequence = html.match(/<nav [^>]*aria-label="Blueprint reading order"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+    assert.ok(sequence, 'Missing Blueprint navigation on ' + path)
+    for (const neighbour of [order[position - 1], order[position + 1]]) {
+      if (neighbour) assert.ok(sequence.includes('href="' + neighbour + '"'), 'Missing adjacent page at ' + path)
+    }
+  }
   assert.ok(html.includes('/issues/new?template=correction.yml&amp;page=' + encodeURIComponent(path)), 'Missing correction link for ' + path)
   assert.ok(html.includes('cannot guarantee accuracy'), 'Missing disclosure at ' + path)
   for (const [index] of entry.sources.entries()) {

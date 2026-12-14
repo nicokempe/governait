@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { buildBlueprint } from '#shared/investigations'
+
 defineEmits<{ navigate: [], search: [] }>()
 const route = useRoute()
 const { data: entries } = await useResearch()
@@ -8,10 +10,13 @@ function toggle(key: string) {
   expanded.value = expanded.value.includes(key) ? expanded.value.filter(item => item !== key) : [...expanded.value, key]
 }
 const reading = computed(() => entries.value.find(item => item.path === contentPath(route.path)))
+const chapters = computed(() => buildBlueprint(entries.value))
 const navigation = computed(() => siteLinks.map(link => ({
   ...link,
   active: route.path === link.path || route.path.startsWith(link.path + '/'),
-  articles: entries.value.filter(entry => entry.path.startsWith(link.path + '/')),
+  articles: link.path === '/blueprint'
+    ? chapters.value.flatMap(chapter => chapter.entries)
+    : entries.value.filter(entry => entry.path.startsWith(link.path + '/')),
 })))
 function syncSection() {
   const current = navigation.value.find(link => link.active && link.articles.length)
@@ -49,7 +54,15 @@ watch([() => route.path, currentHash], syncSection)
             </button>
           </div>
           <div v-if="link.articles.length" v-show="expanded.includes(link.path)" class="nav-sub">
-            <NuxtLink v-for="entry in link.articles" :key="entry.path" :to="entry.path" @click="$emit('navigate')">{{ entry.title }}</NuxtLink>
+            <template v-if="link.path === '/blueprint'">
+              <div v-for="chapter in chapters" :key="chapter.id" class="nav-chapter">
+                <NuxtLink :to="'/blueprint#' + chapter.id" :aria-current-value="currentHash === chapter.id ? 'location' : 'false'" @click="$emit('navigate')">{{ chapter.title }}</NuxtLink>
+                <NuxtLink v-for="entry in chapter.entries" :key="entry.path" :to="entry.path" @click="$emit('navigate')">{{ entry.title }}</NuxtLink>
+              </div>
+            </template>
+            <template v-else>
+              <NuxtLink v-for="entry in link.articles" :key="entry.path" :to="entry.path" @click="$emit('navigate')">{{ entry.title }}</NuxtLink>
+            </template>
           </div>
         </div>
       </nav>

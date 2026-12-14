@@ -36,6 +36,7 @@ const outline = [
         </div>
         <ResearchChart v-if="entry.chart" id="article-chart" :chart="entry.chart" />
         <ContentRenderer :value="entry" class="prose" />
+        <BlueprintSequence v-if="entry.proposal || path.startsWith('/blueprint/')" :path="path" />
         <aside class="notice">
           <p>{{ accuracyNotice }}</p>
           <a class="underlink inline-block mt-2" :href="correctionForm + '&amp;page=' + encodeURIComponent(entry.path)">Suggest a correction <ArrowOut /></a>

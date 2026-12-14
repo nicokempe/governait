@@ -14,11 +14,16 @@ const current = computed(() => siteLinks.find(link => link.path === route.path |
 const article = computed(() => entries.value.find(item => item.path === contentPath(route.path)))
 const results = computed(() => {
   const words = term.value.trim().toLowerCase().split(/\s+/)
-  const pages = entries.value.map(item => ({
-    path: item.path, title: item.title, group: sectionFor(item.path)?.title, text: [item.summary, item.description, subjectTitle(item.subject)].join(' '),
-  }))
+  const pages = entries.value.map(item => {
+    const issue = investigations.find(issue => issue.path === item.path)
+    const keywords = issue ? ['#' + issue.id, issue.question] : []
+    return {
+      path: item.path, title: item.title, group: sectionFor(item.path)?.title,
+      text: [item.summary, item.description, item.proposal, subjectTitle(item.subject), ...keywords].join(' '),
+    }
+  })
   const topics = subjects.map(topic => ({ path: '/atlas#' + topic.id, title: topic.title, group: 'Policy area', text: topic.question }))
-  const decisions = investigations.map(item => ({
+  const decisions = investigations.filter(issue => !pages.some(page => page.path === issue.path)).map(item => ({
     path: '/blueprint#issue-' + item.id, title: item.question, group: 'Open decision', text: '#' + item.id + ' ' + subjectTitle(item.subject),
   }))
   const lab = { path: '/lab', title: 'Project cost simulator', group: 'Policy lab', text: 'cost estimate risk construction contract procurement overruns deadlines' }

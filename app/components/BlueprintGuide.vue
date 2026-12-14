@@ -1,46 +1,44 @@
 <script setup lang="ts">
-import { investigations } from '#shared/investigations'
+import { buildBlueprint, investigations } from '#shared/investigations'
+
 const activeAnchor = useActiveAnchor()
 const { data: entries } = await useResearch()
-const chapters = computed(() => entries.value.filter(item => item.path.startsWith('/blueprint/')))
-const proposals = computed(() => entries.value.filter(item => item.proposal))
-const outline = [
-  { id: 'foundations', text: 'Foundations' },
-  { id: 'proposals', text: 'Proposed rules' },
-  { id: 'open-decisions', text: 'Open decisions' },
-]
+const chapters = computed(() => buildBlueprint(entries.value))
+const articles = computed(() => chapters.value.flatMap(chapter => chapter.entries))
+const outline = computed(() => [
+  ...chapters.value.map(chapter => ({ id: chapter.id, text: chapter.title })),
+  { id: 'open-decisions', text: 'Research tracker' },
+])
+const compact = ref(false)
 </script>
 
 <template>
   <div class="document">
     <DocumentOutline :items="outline" />
     <article id="entries" class="document-main">
-      <p class="eyebrow">Design for Germany / Working draft</p>
+      <p class="eyebrow">Germany / Working draft</p>
       <h1 class="page-title">Blueprint</h1>
-      <p class="lead">Our proposed rules for a rebuilt German state. Start with the principles, then inspect each decision and its evidence.</p>
-      <section id="foundations" class="chapter">
-        <h2><span>01</span> Foundations</h2>
-        <NuxtLink v-for="entry in chapters" :key="entry.path" :to="entry.path" class="chapter-link">
+      <p class="lead">How we would rebuild Germany. Read the rules in order or jump to a decision to see who is responsible, what it costs and how to challenge it.</p>
+      <div id="proposals" class="blueprint-toolbar">
+        <span>{{ chapters.length }} chapters · {{ articles.length }} proposals</span>
+        <div class="filters" role="group" aria-label="Show proposals as">
+          <button class="filter" :aria-pressed="!compact" @click="compact = false">Rules</button>
+          <button class="filter" :aria-pressed="compact" @click="compact = true">Index</button>
+        </div>
+      </div>
+      <section v-for="(chapter, index) in chapters" :id="chapter.id" :key="chapter.id" class="chapter">
+        <h2><a :href="'#' + chapter.id"><span>{{ String(index + 1).padStart(2, '0') }}</span>{{ chapter.title }}</a></h2>
+        <NuxtLink v-for="entry in chapter.entries" :id="'rule-' + entry.path.slice(1).replaceAll('/', '-')" :key="entry.path"
+          :to="entry.path" class="chapter-link" :class="{ compact }">
           <strong>{{ entry.title }}</strong><SiteIcon name="forward" />
-          <span>{{ entry.summary }}</span>
+          <span v-show="!compact">{{ entry.proposal || entry.summary }}</span>
         </NuxtLink>
       </section>
-      <section id="proposals" class="chapter">
-        <h2><span>02</span> Proposed rules</h2>
-        <p>Each draft rule links to its full argument. The proposals share a budget, so a saving can only be spent once.</p>
-        <div class="rules">
-          <div v-for="entry in proposals" :key="entry.path" :id="'rule-' + entry.path.split('/').slice(1).join('-')">
-            <h3>{{ subjectTitle(entry.subject) }}</h3>
-            <p>{{ entry.proposal }}</p>
-            <NuxtLink :to="entry.path" class="text-blue font-semibold text-sm">{{ entry.title }} <SiteIcon name="forward" /></NuxtLink>
-          </div>
-        </div>
-      </section>
       <section id="open-decisions" class="chapter">
-        <h2><span>03</span> Open decisions</h2>
-        <p>The complete constitution, agency structure, tax rates and consolidated budget remain open. Explore the research behind the next decisions.</p>
+        <h2>Research tracker</h2>
+        <p>These questions remain open to challenge. Follow the evidence and outstanding checks on GitHub.</p>
         <div class="issue-list">
-          <a v-for="item in investigations" :class="{ 'anchor-selected': activeAnchor === 'issue-' + item.id }" :id="'issue-' + item.id" :key="item.id" :href="repositoryUrl + '/issues/' + item.id">
+          <a v-for="item in investigations" :id="'issue-' + item.id" :key="item.id" :class="{ 'anchor-selected': activeAnchor === 'issue-' + item.id }" :href="repositoryUrl + '/issues/' + item.id">
             <span>#{{ item.id }}</span>{{ item.question }}<ArrowOut />
           </a>
         </div>
