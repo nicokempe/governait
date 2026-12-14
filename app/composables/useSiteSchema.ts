@@ -1,3 +1,4 @@
+import { buildBlueprint } from '#shared/investigations'
 import type { EntriesCollectionItem } from '@nuxt/content'
 
 type ListedEntry = Pick<EntriesCollectionItem, 'path' | 'title' | 'proposal'>
@@ -10,10 +11,9 @@ function breadcrumbs(...items: { name: string, item: string }[]) {
 function useCollectionSchema(path: string): void {
   const { data } = useNuxtData<ListedEntry[]>('research')
   const entries = data.value ?? []
-  const current = path === '/' ? entries : entries.filter(entry => entry.path.startsWith(path + '/'))
-  if (path === '/blueprint') {
-    current.push(...entries.filter(entry => entry.proposal && !entry.path.startsWith('/blueprint/')))
-  }
+  const current = path === '/blueprint'
+    ? buildBlueprint(entries).flatMap(chapter => chapter.entries)
+    : entries.filter(entry => path === '/' || entry.path.startsWith(path + '/'))
 
   const section = sectionFor(path)
   const listId = new URL(path + '#entries', useSiteConfig().url).href

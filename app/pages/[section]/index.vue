@@ -40,7 +40,7 @@ useSeoMeta({ title: section.title, description: section.intro, ogTitle: section.
       </section>
       <template v-else>
         <LabLink />
-        <NuxtLink to="/blueprint#open-decisions" class="underlink">Explore open decisions in the Blueprint</NuxtLink>
+        <NuxtLink to="/blueprint#open-decisions" class="underlink">Explore the Blueprint research tracker</NuxtLink>
       </template>
     </template>
   </div>

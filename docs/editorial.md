@@ -49,3 +49,9 @@ Run `npm run verify` and review the rendered article, related links, chart and c
 Use **Research a policy question** for a new hypothesis and **Check a published claim** for an existing passage. Search open and closed issues before filing. The live queue is on GitHub. The website links to specific investigations without mirroring their status.
 
 When selecting work, check the relevant issue against current primary evidence, document what would falsify the hypothesis and use the completion criteria to scope the article. Link the issue as `Refs #number` in the PR and name any criteria still open. Keep it open until an editor has evaluated the evidence. A correction should identify the old claim, its replacement and any affected recommendation. Never present an issue as an established finding.
+
+## Blueprint reading order
+
+Use a concise title, a one-sentence `proposal` for the index and a `summary` that adds context on the article page. Keep the actual rule, its scope, remedies, costs and failure conditions in Markdown. The Blueprint includes every article in that collection and every proposal from the Atlas or Questions.
+
+The chapter plan in `shared/investigations.ts` controls the sidebar, reading order, structured data and public research index. It can name an issue before its article exists. Until the matching article lands the question links to the tracker. Unlisted proposals appear under **Further proposals** automatically. Editors can assign a chapter in a separate engineering PR. Research branches only need the article.

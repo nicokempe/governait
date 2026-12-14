@@ -22,6 +22,9 @@
   .nav-sub { margin: .4rem 0 .65rem 1.3rem; border-left: 1px solid var(--line); }
   .nav-sub a { display: block; padding: .48rem .6rem .48rem 1.2rem; color: var(--muted); font-size: .8rem; line-height: 1.5; font-weight: 550; }
   .nav-sub a:is([aria-current=page], [aria-current=location], :hover, .selected-topic) { color: var(--accent); }
+  .nav-chapter + .nav-chapter { margin-top: .75rem; }
+  .nav-chapter > a:first-child { font-size: .76rem; font-weight: 760; color: var(--ink); }
+  .nav-chapter a { padding-block: .35rem; padding-left: .95rem; }
   .nav-label { margin: 1.1rem .7rem .6rem; padding-top: 1.45rem; color: var(--muted); border-top: 1px solid var(--line); font-size: .62rem; }
   .nav-end { padding: .8rem 1rem; border-top: 1px solid var(--line); }
   .lab-tag { padding: .1rem .33rem; font: 700 .59rem/1.4 ui-monospace, monospace; letter-spacing: .045em; background: color-mix(in srgb,var(--positive) 10%, transparent); color: var(--positive); border-radius: .28rem; margin-left: auto; }
