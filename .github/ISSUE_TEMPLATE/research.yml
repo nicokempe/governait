@@ -1,0 +1,33 @@
+name: Research a policy question
+description: Suggest a decision, comparison or feasibility study for Germany.
+title: "[Research] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing questions](https://github.com/nicokempe/governait/issues) first. Use one issue per decision. Treat the proposed benefit as a hypothesis. Please keep personal data out of public issues.
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision to evaluate
+      description: What should Germany consider changing? Who would be affected and who makes the decision?
+      placeholder: Could separate operating contracts lead to more competition at motorway service areas?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and comparisons
+      description: What is the current practice? Link primary sources, studies or leads and specify the jurisdiction and period. Flag evidence that is missing.
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and alternatives
+      description: Who could lose out? Consider rights, incentives, administrative costs, other countries and leaving the rules unchanged.
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Completion criteria
+      description: Which measurable result or comparison would help us decide? What evidence would change your mind?
+    validations:
+      required: true

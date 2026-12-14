@@ -1,27 +1,32 @@
 <script setup lang="ts">
 const site = useSiteConfig()
+const collapsed = useState('collapsed', () => false)
+useHead({
+  script: [{
+    innerHTML: "try{if(localStorage.getItem('governait-theme')==='light')document.documentElement.dataset.theme='light'}catch{}",
+    tagPosition: 'head',
+  }],
+})
 useSeoMeta({
   ogSiteName: site.name,
   ogImage: () => new URL('/social.png', site.url).href,
   twitterCard: 'summary_large_image',
-  themeColor: '#faf9f5',
+  themeColor: '#0d121a',
 })
 </script>
 
 <template>
-  <NuxtLoadingIndicator color="#204fc9" />
+  <NuxtLoadingIndicator color="var(--accent)" />
   <a class="skip" href="#main">Skip to content</a>
-  <SiteHeader />
-  <main id="main"><NuxtPage /></main>
-  <footer class="wrap flex flex-wrap items-start justify-between gap-6 border-t border-rule py-10">
-    <div class="max-w-xl">
-      <NuxtLink class="brand" to="/">GOVERN<span>AI</span>T</NuxtLink>
-      <p class="mt-3 text-sm text-muted">{{ accuracyNotice }}</p>
-    </div>
-    <div class="flex flex-wrap gap-5 text-sm font-bold">
-      <NuxtLink to="/method">Editorial method</NuxtLink>
-      <a href="/research.json">Open data <ArrowOut /></a>
-      <a :href="repositoryUrl">GitHub <ArrowOut /></a>
-    </div>
-  </footer>
+  <div class="layout" :class="{ collapsed }">
+    <SiteHeader />
+    <main id="main"><NuxtPage /></main>
+    <footer class="wrap flex flex-wrap items-start justify-between gap-6 border-t border-rule py-8">
+      <p class="max-w-xl text-sm text-muted">{{ accuracyNotice }}</p>
+      <div class="flex flex-wrap gap-5 text-sm font-bold">
+        <NuxtLink to="/method">Our method</NuxtLink>
+        <a href="/research.json">Open data <ArrowOut /></a>
+      </div>
+    </footer>
+  </div>
 </template>

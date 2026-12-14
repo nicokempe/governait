@@ -11,7 +11,7 @@
     "check:content": "node scripts/check-content.ts",
     "typecheck": "nuxt typecheck",
     "generate": "nuxt generate",
-    "verify": "node --test scripts/check-content.test.ts && npm run check:content && npm run typecheck && npm run generate && node scripts/check-output.mjs",
+    "verify": "node --test scripts/*.test.ts && npm run check:content && npm run typecheck && npm run generate && node scripts/check-output.mjs",
     "deploy": "npm run verify && cf deploy .output/public"
   },
   "dependencies": {

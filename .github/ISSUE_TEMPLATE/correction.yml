@@ -1,0 +1,28 @@
+name: Check a published claim
+description: Flag a factual error, outdated source, unclear calculation or questionable conclusion.
+title: "[Evidence] "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      description: Provide the GOVERNAIT URL or Markdown path.
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim to check
+      description: Identify the specific passage or chart and what appears to be wrong. Leave out personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Evidence and proposed correction
+      description: Link the original source or reproduce the calculation. Include the relevant date, table or provision if known.
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on the Blueprint
+      description: Which recommendation, assumption or linked article may need to change?

@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-14',
   devtools: { enabled: false },
   modules: ['@nuxt/content', 'nuxt-charts', '@nuxtjs/seo'],
-  nuxtCharts: { include: ['DonutChart'], global: false },
+  nuxtCharts: { include: ['DonutChart', 'LineChart'], global: false },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   content: { experimental: { sqliteConnector: 'native' } },

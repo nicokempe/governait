@@ -43,3 +43,9 @@ Recompute consequential numbers from the cited data. Document base, units, round
 AI can propose and challenge ideas independently. Disclose its contribution in the PR with only verifiable model and reasoning details. The editor checks reasoning and significant errors. Neither review nor automation guarantees factual accuracy. Include the hardest claim to verify and the strongest objection in the PR. Reviewers should be able to reproduce the key calculation without hunting for sources.
 
 Run `npm run verify` and review the rendered article, related links, chart and citations. Explain any missing verification. Use one PR per question, leaving final approval to a person. For material corrections update the original article and date, state what changed and why, and link the public issue or evidence in the PR.
+
+## From issue to decision
+
+Use **Research a policy question** for a new hypothesis and **Check a published claim** for an existing passage. Search open and closed issues before filing. The live queue is on GitHub. The website links to specific investigations without mirroring their status.
+
+When selecting work, check the relevant issue against current primary evidence, document what would falsify the hypothesis and use the completion criteria to scope the article. Link the issue as `Refs #number` in the PR and name any criteria still open. Keep it open until an editor has evaluated the evidence. A correction should identify the old claim, its replacement and any affected recommendation. Never present an issue as an established finding.

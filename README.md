@@ -27,6 +27,10 @@ Nuxt 4, Tailwind CSS and local variable fonts. Nuxt Content uses native SQLite a
 
 ## Research workflow
 
+Suggest a [research question](https://github.com/nicokempe/governait/issues/new?template=research.yml) or [a claim to check](https://github.com/nicokempe/governait/issues/new?template=correction.yml) in GitHub Issues. The sidebar links to the subject map and the research queue. Press `/` or `Ctrl/⌘ K` to search. Dark mode is the default. The theme preference is stored on the device.
+
+The [project simulator](app/components/ProjectScenario.vue) uses fictional bids to illustrate expected costs and delays. Its assumptions and tests are independent of article evidence.
+
 Use GOVERNAIT Research with a question or simply request the next research run. The plugin reads the current contract on main, then proposes Markdown on a `docs/research-*` branch. Authors can follow the same process manually. Review the claim, evidence and uncertainties before merging. CI checks the research branch diff and the rendered site. A passing build cannot verify the truth of a claim.
 
 ## Cloudflare Workers

@@ -1,7 +1,7 @@
 ## Decision for the reviewer
 
 <!-- In two sentences, what should change? Which claim or assumption deserves the closest look? -->
-- Article or page and purpose
+- Article or page, purpose and related issue (Refs #number). Note any outstanding evaluation criteria.
 - Why now, and which of the five priorities matters most
 - Mode (directed, discovery or maintenance). For discovery, name the runner-up and why it can wait.
 
