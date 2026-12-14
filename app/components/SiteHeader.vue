@@ -1,70 +1,110 @@
 <script setup lang="ts">
-import { sections } from '#shared/subjects'
+import { investigations } from '#shared/investigations'
+import { subjects } from '#shared/subjects'
 
-const links = { '/': 'Home', ...Object.fromEntries(Object.entries(sections).map(([key, item]) => ['/' + key, item.title])), '/method': 'Method' }
 const route = useRoute()
 const { data: entries } = await useResearch()
-const menuOpen = ref(false)
-const dialog = useTemplateRef('dialog')
-const searchBox = useTemplateRef('searchBox')
+const menu = useTemplateRef('menu')
+const search = useTemplateRef('search')
+const field = useTemplateRef('field')
 const term = ref('')
+const light = ref(false)
+const collapsed = useState('collapsed', () => false)
+const current = computed(() => siteLinks.find(link => link.path === route.path || route.path.startsWith(link.path + '/')))
+const article = computed(() => entries.value.find(item => item.path === contentPath(route.path)))
 const results = computed(() => {
-  const words = term.value.toLowerCase().trim().split(/\s+/)
-  return entries.value.filter(entry => {
-    const text = [entry.title, entry.summary, entry.description, subjectTitle(entry.subject), entry.path].join(' ').toLowerCase()
+  const words = term.value.trim().toLowerCase().split(/\s+/)
+  const pages = entries.value.map(item => ({
+    path: item.path, title: item.title, group: sectionFor(item.path)?.title, text: [item.summary, item.description, subjectTitle(item.subject)].join(' '),
+  }))
+  const topics = subjects.map(topic => ({ path: '/atlas#' + topic.id, title: topic.title, group: 'Policy area', text: topic.question }))
+  const decisions = investigations.map(item => ({
+    path: '/blueprint#issue-' + item.id, title: item.question, group: 'Open decision', text: '#' + item.id + ' ' + subjectTitle(item.subject),
+  }))
+  const lab = { path: '/lab', title: 'Project cost simulator', group: 'Policy lab', text: 'cost estimate risk construction contract procurement overruns deadlines' }
+  return [...pages, lab, ...topics, ...decisions].filter(item => {
+    const text = [item.title, item.group, item.path, item.text].join(' ').toLowerCase()
     return words.every(word => text.includes(word))
   })
 })
-function showSearch() {
-  menuOpen.value = false
-  term.value = ''
-  dialog.value?.showModal()
-  searchBox.value?.focus()
+function toggleTheme() {
+  light.value = !light.value
+  const theme = light.value ? 'light' : 'dark'
+  document.documentElement.dataset.theme = theme
+  try { localStorage.setItem('governait-theme', theme) } catch { /* Browser storage is optional. */ }
 }
-function handleShortcut(event: KeyboardEvent) {
-  if (event.key === 'Escape') menuOpen.value = false
-  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || dialog.value?.open) return
-  if (event.target instanceof HTMLElement && (event.target.matches('input, textarea') || event.target.isContentEditable)) return
+function openSearch() {
+  menu.value?.close()
+  term.value = ''
+  search.value?.showModal()
+  field.value?.focus()
+}
+function shortcut(event: KeyboardEvent) {
+  const match = (event.key === '/' && !event.metaKey && !event.ctrlKey) || (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey))
+  if (!match || event.altKey || search.value?.open) return
+  if (event.target instanceof HTMLElement && (event.target.matches('input, textarea, select') || event.target.isContentEditable)) return
   event.preventDefault()
-  showSearch()
+  openSearch()
+}
+function goToFirst() {
+  const result = results.value[0]
+  if (!result) return
+  search.value?.close()
+  return navigateTo(result.path)
 }
 watch(() => route.fullPath, () => {
-  menuOpen.value = false
-  dialog.value?.close()
+  menu.value?.close()
+  search.value?.close()
 })
-onMounted(() => window.addEventListener('keydown', handleShortcut))
-onBeforeUnmount(() => window.removeEventListener('keydown', handleShortcut))
+onMounted(() => {
+  light.value = document.documentElement.dataset.theme === 'light'
+  window.addEventListener('keydown', shortcut)
+})
+onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
 </script>
 
 <template>
-  <header class="border-b border-rule relative z-10 bg-paper">
-    <div class="wrap flex items-center justify-between gap-4 h-19 md:h-21">
-      <NuxtLink class="brand" to="/" aria-label="Governait home">GOVERN<span>AI</span>T</NuxtLink>
-      <nav id="navigation" :class="{ open: menuOpen }" aria-label="Primary">
-        <NuxtLink v-for="(label, path) in links" :key="path" :to="path"
-          :class="{ current: route.path === path || (path !== '/' && route.path.startsWith(path + '/')) }"
-          @click="menuOpen = false">{{ label }}</NuxtLink>
-      </nav>
-      <div class="flex items-center gap-5">
-        <button class="flex items-center gap-2 text-sm font-semibold" aria-label="Search articles" @click="showSearch">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
-          <span class="hidden lg:block">Search</span><kbd class="hidden lg:block border border-rule px-2 rounded text-xs py-0.5">/</kbd>
-        </button>
-        <a :href="repositoryUrl" aria-label="GitHub repository" class="hidden md:block border-l border-rule pl-5">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.11.79-.25.79-.56v-2.14c-3.21.7-3.88-1.36-3.88-1.36-.53-1.32-1.29-1.68-1.29-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.71 1.25 3.37.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.15c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
-        </a>
-        <button class="md:hidden text-sm font-bold" aria-controls="navigation" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">{{ menuOpen ? 'Close' : 'Menu' }}</button>
-      </div>
-    </div>
-    <dialog ref="dialog" class="m-auto bg-paper text-ink border-rule border rounded-xl w-[min(92%,660px)] p-5 md:p-8" aria-label="Search research" @click.self="dialog?.close()">
-      <div class="flex gap-4 border-b border-rule pb-4">
-        <input ref="searchBox" v-model="term" placeholder="Search the research…" aria-label="Search articles" type="search" class="min-w-0 grow text-xl">
-        <button class="font-bold text-sm" @click="dialog?.close()">Close</button>
-      </div>
-      <p v-if="!results.length" class="py-8">No matches. Try “money”, “schools” or “government”.</p>
-      <NuxtLink v-for="entry in results" :key="entry.path" :to="entry.path" class="block border-b border-rule py-4 font-bold" @click="dialog?.close()">
-        <span class="eyebrow block mb-1">{{ sectionFor(entry.path)?.title }}</span>{{ entry.title }}
-      </NuxtLink>
-    </dialog>
+  <aside v-show="!collapsed" id="sidebar" class="desktop-sidebar">
+    <SideNavigation @search="openSearch" />
+  </aside>
+  <header class="topbar">
+    <button class="icon-button mobile-only" aria-label="Open navigation" @click="menu?.showModal()"><SiteIcon name="menu" /></button>
+    <button class="icon-button desktop-only" aria-controls="sidebar" :aria-expanded="!collapsed" aria-label="Toggle sidebar" @click="collapsed = !collapsed"><SiteIcon name="panel" /></button>
+    <NuxtLink v-if="collapsed" to="/" class="brand desktop-only">GOVERN<span class="text-blue">AI</span>T</NuxtLink>
+    <NuxtLink to="/" class="brand mobile-only">GOVERN<span class="text-blue">AI</span>T</NuxtLink>
+    <nav class="breadcrumb desktop-only" aria-label="Breadcrumb">
+      <template v-if="current && current.path !== '/'">
+        <NuxtLink to="/">Overview</NuxtLink><SiteIcon name="chevron" />
+        <NuxtLink :to="current.path">{{ current.name }}</NuxtLink>
+        <template v-if="article"><SiteIcon name="chevron" /><span>{{ article.title }}</span></template>
+      </template>
+      <span v-else>{{ current?.name ?? 'Editorial method' }}</span>
+    </nav>
+    <div class="spacer" />
+    <button class="icon-button" :class="{ 'mobile-only': !collapsed }" aria-label="Search" @click="openSearch"><SiteIcon name="search" /></button>
+    <a class="suggest" :href="newResearch" aria-label="Suggest a topic"><SiteIcon name="plus" /><span>Suggest a topic</span></a>
+    <button class="icon-button" :aria-label="light ? 'Use dark mode' : 'Use light mode'" @click="toggleTheme">
+      <SiteIcon :name="light ? 'moon' : 'sun'" />
+    </button>
+    <a :href="repositoryUrl" class="icon-button github" aria-label="GitHub repository">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.11.79-.25.79-.56v-2.14c-3.21.7-3.88-1.36-3.88-1.36-.53-1.32-1.29-1.68-1.29-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.71 1.25 3.37.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.15c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+    </a>
   </header>
+  <dialog ref="menu" class="mobile-menu" aria-label="Navigation" @click.self="menu?.close()">
+    <SideNavigation @navigate="menu?.close()" @search="openSearch">
+      <button class="icon-button" aria-label="Close navigation" @click="menu?.close()"><SiteIcon name="close" /></button>
+    </SideNavigation>
+  </dialog>
+  <dialog ref="search" class="search-modal" aria-label="Search research" @click.self="search?.close()">
+    <div class="flex items-center px-5 py-4 gap-3 border-b border-rule">
+      <SiteIcon name="search" /><input ref="field" v-model="term" placeholder="Search research and policy areas…" aria-label="Search articles" type="search" class="min-w-0 grow" @keydown.enter="goToFirst">
+      <button class="icon-button" aria-label="Close search" @click="search?.close()"><SiteIcon name="close" /></button>
+    </div>
+    <div class="search-results">
+      <p v-if="!results.length" class="p-5">No results. Try “money”, “schools” or “government”.</p>
+      <NuxtLink v-for="result in results" :key="result.path" :to="result.path" @click="search?.close()">
+        <span>{{ result.title }}</span><small>{{ result.group }}</small>
+      </NuxtLink>
+    </div>
+  </dialog>
 </template>

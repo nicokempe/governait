@@ -2,6 +2,7 @@
 const title = 'Our editorial method'
 const description = 'How GOVERNAIT uses AI, reviews sources, corrects mistakes and develops a blueprint for Germany.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
+useMethodSchema()
 </script>
 
 <template>
@@ -21,7 +22,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
         <p>We favour primary sources and show the period, definition and location of the evidence. A law can tell us what an agency must do. It takes separate evidence to learn whether the agency succeeds.</p>
         <p>AI can take an assigned question or identify a gap using current research and reporting. Articles go through a public pull request. Automated checks cover structure, references and rendering. Human review focuses on plausibility and major mistakes. A link to a source cannot establish that every interpretation is correct.</p>
         <h2>Disagree or spot a mistake?</h2>
-        <p><a :href="repositoryUrl + '/issues/new'">Report a correction on GitHub</a> with the page, the specific claim and any better evidence. Please keep personal data out of public issues. You can also <a :href="repositoryUrl + '/pulls'">review proposed revisions</a> or download the <a href="/research.json">research index</a>.</p>
+        <p><a :href="correctionForm">Report a correction on GitHub</a> with the page, the specific claim and any better evidence. Please keep personal data out of public issues. You can also <a :href="repositoryUrl + '/pulls'">review proposed revisions</a> or download the <a href="/research.json">research index</a>.</p>
       </div>
     </div>
   </article>

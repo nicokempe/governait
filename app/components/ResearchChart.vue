@@ -4,10 +4,10 @@ import type { EntriesCollectionItem } from '@nuxt/content'
 const { chart } = defineProps<{ chart: NonNullable<EntriesCollectionItem['chart']> }>()
 const percentage = ref(false)
 const highlighted = ref<number | null>(null)
-const palette = ['#204fc9', '#6398e3', '#13305e', '#e49353', '#478376', '#83b9ae', '#9c5d40', '#9f87c4', '#69428d', '#a8acbb']
+const palette = ['#4989ed', '#6398e3', '#30b7c8', '#e49353', '#3f967f', '#83b9ae', '#9c5d40', '#9f87c4', '#69428d', '#a8acbb']
 const total = computed(() => chart.rows.reduce((sum, item) => sum + item.value, 0))
 const categories = computed(() => Object.fromEntries(chart.rows.map((row, index) => [
-  row.label, { name: row.label, color: highlighted.value === null || highlighted.value === index ? palette[index] : '#dedfe6' },
+  row.label, { name: row.label, color: highlighted.value === null || highlighted.value === index ? palette[index] : 'var(--line)' },
 ])))
 const amount = computed(() => highlighted.value === null ? total.value : chart.rows[highlighted.value]?.value ?? total.value)
 function formatValue(value: number): string {
@@ -26,7 +26,7 @@ function formatValue(value: number): string {
         <button class="filter" :aria-pressed="percentage" @click="percentage = true">Share</button>
       </div>
     </div>
-    <div class="grid md:grid-cols-[275px_1fr] items-center gap-x-5">
+    <div class="grid xl:grid-cols-[250px_1fr] items-center gap-x-5">
       <div class="relative h-64 min-w-0" aria-hidden="true">
         <ClientOnly>
           <DonutChart :data="chart.rows.map(row => percentage ? Number((100 * row.value / total).toFixed(2)) : row.value)" :categories="categories" :height="256" :arc-width="37" :pad-angle="1"
