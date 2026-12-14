@@ -1,0 +1,38 @@
+{
+  "name": "governait",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12 <25"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "prepare": "nuxt prepare",
+    "check:content": "node scripts/check-content.ts",
+    "typecheck": "nuxt typecheck",
+    "generate": "nuxt generate",
+    "verify": "node --test scripts/check-content.test.ts && npm run check:content && npm run typecheck && npm run generate && node scripts/check-output.mjs",
+    "deploy": "npm run verify && cf deploy .output/public"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "@nuxt/content": "3.17.0",
+    "@nuxtjs/seo": "6.2.0",
+    "@tailwindcss/vite": "4.3.5",
+    "nuxt": "4.7.1",
+    "nuxt-charts": "3.1.0",
+    "tailwindcss": "4.3.5",
+    "vue": "3.5.47",
+    "vue-router": "5.7.1",
+    "yaml": "2.9.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@nuxtjs/mdc": "0.23.5",
+    "@types/node": "24.19.5",
+    "cf": "1.1.0",
+    "typescript": "5.9.3",
+    "vue-tsc": "3.4.1"
+  }
+}
