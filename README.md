@@ -23,7 +23,9 @@ Open [localhost:3000](http://localhost:3000). Run `npm run verify` to run conten
 
 Nuxt 4, Tailwind CSS and local variable fonts. Nuxt Content uses native SQLite at build time. Nuxt Charts renders figures from the same Markdown values as their accessible controls. The initial charts use the public module. Keep Pro downloads and any licence keys outside this repository.
 
-[Nuxt SEO](https://nuxtseo.com/) provides canonicals, a sitemap, robots directives and structured data. The site serves article pages as prerendered HTML. Search operates in the browser. The public [research index](https://governait.nke.workers.dev/research.json) contains the subject map, dated metadata, original sources, proposals and figures. The articles themselves are the Markdown files in Git. No AI API key or remote database is required.
+Nuxt i18n serves English at the original paths and German under `/de` with the same slugs. One Nuxt Content collection holds both editions, for example [English](content/blueprint/social-protection.md) and [German](content/de/blueprint/social-protection.md). Shared interface translations live in [i18n/locales](i18n/locales) and translations for the simulator, methodology and charts in [i18n/locales/lab](i18n/locales/lab).
+
+[Nuxt SEO](https://nuxtseo.com/) provides canonicals, a sitemap, robots directives and structured data. The site serves article pages as prerendered HTML. Search operates in the browser. The [English research index](https://governait.nke.workers.dev/research.json) and [German research index](https://governait.nke.workers.dev/de/research.json) contain the subject map, dated metadata, original sources, proposals and figures. The articles themselves are the Markdown files in Git. No AI API key or remote database is required.
 
 ## Research workflow
 
@@ -31,7 +33,7 @@ Suggest a [research question](https://github.com/nicokempe/governait/issues/new?
 
 The [project simulator](app/components/ProjectScenario.vue) uses fictional bids to illustrate expected costs and delays. Its assumptions and tests are independent of article evidence.
 
-Use GOVERNAIT Research with a question or simply request the next research run. The plugin reads the current contract on main, then proposes Markdown on a `docs/research-*` branch. Authors can follow the same process manually. Review the claim, evidence and uncertainties before merging. CI checks the research branch diff and the rendered site. A passing build cannot verify the truth of a claim.
+Use GOVERNAIT Research with a question or simply request the next research run. The plugin reads the current contract on main, then proposes Markdown on a `docs/research-*` branch. Authors can follow the same process manually. Submit both language editions in the same PR for every addition, edit or correction. Follow the [editorial guide](docs/editorial.md#data-and-citations) to keep sources, figures and links consistent. Review the claim, evidence and uncertainties before merging. CI checks the research branch diff and the rendered site. A passing build cannot verify the truth of a claim.
 
 ## Cloudflare Workers
 

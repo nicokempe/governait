@@ -1,0 +1,192 @@
+{
+  "sections": {
+    "atlas": {
+      "title": "Atlas",
+      "intro": "Follow the people, money and institutions that keep Germany running."
+    },
+    "questions": {
+      "title": "Questions",
+      "intro": "Compare policy choices, examine the evidence and challenge the obvious answer."
+    },
+    "blueprint": {
+      "title": "Blueprint",
+      "intro": "Our evolving proposal for Germany. Each reform must fit the same constitution, institutions and budget."
+    }
+  },
+  "groups": {
+    "power": "Government & rights",
+    "economy": "Money & work",
+    "society": "People & society",
+    "systems": "Infrastructure & world"
+  },
+  "topics": {
+    "constitution-democracy": {
+      "title": "Constitution & Democracy",
+      "question": "Where should a referendum end and a constitutional guarantee begin?"
+    },
+    "public-administration-integrity": {
+      "title": "Public Administration & Integrity",
+      "question": "Which steps could disappear from an ID renewal?"
+    },
+    "justice-public-safety": {
+      "title": "Justice & Public Safety",
+      "question": "How should we measure the success of a prison sentence?"
+    },
+    "public-finance-taxation": {
+      "title": "Public Finance & Taxation",
+      "question": "Which taxes could Germany combine, and who would pay more?"
+    },
+    "markets-money": {
+      "title": "Markets & Money",
+      "question": "When should prices, public planning or a mix of both guide investment?"
+    },
+    "work-enterprise": {
+      "title": "Work & Enterprise",
+      "question": "Who should bear the risk when demand for work falls?"
+    },
+    "families-migration-protection": {
+      "title": "Families, Migration & Social Protection",
+      "question": "What keeps people from having the children they want?"
+    },
+    "health-care": {
+      "title": "Health & Care",
+      "question": "Who pays for care when family support is unavailable?"
+    },
+    "education-research": {
+      "title": "Education & Research",
+      "question": "When should pupils choose different school paths?"
+    },
+    "culture-media-civil-society": {
+      "title": "Culture, Media & Civil Society",
+      "question": "How can public media stay independent of the people funding them?"
+    },
+    "housing-infrastructure-mobility": {
+      "title": "Housing, Infrastructure & Mobility",
+      "question": "Who pays for maintenance after a construction grant expires?"
+    },
+    "energy-climate-resources": {
+      "title": "Energy, Climate & Resources",
+      "question": "How should scarce water be shared in a drought?"
+    },
+    "foreign-affairs-defence-resilience": {
+      "title": "Foreign Affairs, Defence & Resilience",
+      "question": "Who should contribute to national resilience, and on what terms?"
+    }
+  },
+  "chapters": {
+    "foundations": "Rights & duties",
+    "representation": "Parliament",
+    "administration": "Public services",
+    "justice": "Justice & safety",
+    "public-finance": "Taxes & budget",
+    "economy": "Markets & work",
+    "protection": "Health & welfare",
+    "learning": "Education & culture",
+    "delivery": "Housing, energy & transport",
+    "international": "Foreign affairs & resilience",
+    "further-proposals": "Further proposals"
+  },
+  "issues": {
+    "issue13": "When should a broken campaign pledge lead to court review or removal?",
+    "issue8": "Would changing parliamentary immunity improve accountability?",
+    "issue9": "Should economic performance influence seat allocation?",
+    "issue6": "How small could the Bundestag be and still represent voters?",
+    "issue7": "Should Germany cut and cap parliamentary pay?",
+    "issue10": "How can Parliament reduce repeated unjustified absences?",
+    "issue4": "Which spending cuts should Germany consider before raising taxes?",
+    "issue3": "Can motorway service areas offer more choice?",
+    "issue5": "Can independent forecasts expose unrealistic project bids?"
+  },
+  "common": {
+    "home": "Overview",
+    "skip": "Skip to content",
+    "data": "Open data",
+    "notice": "AI helps research and write these articles. Review focuses on the reasoning and obvious errors. We cannot guarantee accuracy or completeness. Check the original sources before relying on a claim.",
+    "sources": "Sources",
+    "count": "{count} source | {count} sources",
+    "missing": "Page not found",
+    "error": "Page unavailable",
+    "return": "Return home",
+    "continue": "Continue reading",
+    "correction": "Suggest a correction",
+    "assisted": "AI-assisted research",
+    "onPage": "On this page",
+    "jump": "Jump to section",
+    "charts": "Data"
+  },
+  "nav": {
+    "brand": "GOVERNAIT home",
+    "main": "Main navigation",
+    "explore": "Research & tools",
+    "resources": "Project resources",
+    "queue": "Research queue",
+    "suggest": "Suggest a topic",
+    "source": "GitHub repository",
+    "open": "Open navigation",
+    "close": "Close navigation",
+    "toggle": "Toggle sidebar",
+    "breadcrumb": "Breadcrumb",
+    "light": "Use light mode",
+    "dark": "Use dark mode",
+    "language": "Change language",
+    "group": "Blueprint chapters",
+    "toggleRules": "Show rules for {title}",
+    "skipRules": "All rules",
+    "menu": "Navigation"
+  },
+  "search": {
+    "short": "Search",
+    "title": "Search research",
+    "label": "Search articles and topics",
+    "close": "Close search",
+    "hint": "Search articles, chapters and policy areas…",
+    "empty": "No results. Try “money”, “schools” or “government”.",
+    "topic": "Policy area",
+    "decision": "Open question",
+    "lab": "Project cost simulator",
+    "keywords": "cost estimate risk construction contract procurement overruns deadlines"
+  },
+  "home": {
+    "title": "Germany, reimagined.",
+    "description": "An open research project exploring how Germany works and how we would rebuild it.",
+    "kicker": "Common sense, put to the test",
+    "country": "Germany,",
+    "slogan": "reimagined.",
+    "intro": "If we could rebuild the German state from scratch, what would we keep, change or leave behind?",
+    "blueprint": "Read the blueprint",
+    "atlas": "Explore the atlas",
+    "alt": "The Reichstag building in Berlin",
+    "library": "Research library",
+    "filter": "Filter research",
+    "all": "All",
+    "more": "Show more articles",
+    "progress": "{shown} of {total} articles"
+  },
+  "research": {
+    "label": "Research",
+    "areas": "Policy areas",
+    "intro": "Each area begins with a question. Read the evidence so far or follow a proposal on GitHub.",
+    "suggest": "Suggest a question",
+    "queue": "Explore the Blueprint research tracker"
+  },
+  "guide": {
+    "label": "Germany / Working draft",
+    "intro": "Explore the proposed design of each public system. Expand a chapter to see the rules for specific cases.",
+    "mode": "Show proposals as",
+    "chapters": "Chapters",
+    "rules": "Rules",
+    "index": "Index",
+    "summary": "{chapters} chapters · {proposals} proposals",
+    "details": "{count} specific rule | {count} specific rules",
+    "tracker": "Research tracker",
+    "trackerText": "These questions remain open to challenge. Follow the evidence and outstanding checks on GitHub.",
+    "order": "Blueprint reading order",
+    "position": "{position} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "continue": "Continue",
+    "review": "Review the evidence for issue {number}",
+    "all": "All areas",
+    "filter": "Choose a policy area"
+  }
+}

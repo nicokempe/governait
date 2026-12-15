@@ -88,7 +88,7 @@ html[data-theme=light] {
   .icon { width: 1.15rem; height: 1.15rem; display: inline-block; vertical-align: middle; flex-shrink: 0; }
   .eyebrow { font: 750 .68rem/1.5 Manrope, system-ui, sans-serif; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
   .page { padding-block: clamp(2.4rem,4vw,4rem) 4rem; }
-  .page-title, .title { line-height: 1.15; font-weight: 720; letter-spacing: -.042em; text-wrap: balance; }
+  .page-title, .title { overflow-wrap: anywhere; hyphens: auto; line-height: 1.15; font-weight: 720; letter-spacing: -.042em; text-wrap: balance; }
   .page-title { font-size: clamp(2.25rem,3.55vw,3.35rem); margin: 1rem 0 1.25rem; }
   .title { font-size: clamp(1.42rem,2vw,1.75rem); }
   .lead { max-width: 46rem; font-size: clamp(1.06rem,1.32vw,1.2rem); color: var(--muted); line-height: 1.65; }
@@ -97,7 +97,7 @@ html[data-theme=light] {
   .secondary { color: var(--ink); border: 1px solid color-mix(in srgb, var(--line), var(--muted) 24%); background: var(--surface); }
   .secondary:hover { background: var(--raised); color: var(--accent); border-color: var(--accent); }
   .underlink { text-decoration: underline; text-underline-offset: .26em; text-decoration-color: var(--muted); }
-  .filters { border: 1px solid var(--line); display: inline-flex; align-items: center; border-radius: .55rem; padding: .2rem; background: var(--surface); }
+  .filters { flex-wrap: wrap; border: 1px solid var(--line); display: inline-flex; align-items: center; border-radius: .55rem; padding: .2rem; background: var(--surface); }
   .filter { border-radius: .35rem; padding: .35rem .85rem; font-weight: 660; font-size: .8rem; color: var(--muted); }
   .filter:hover { color: var(--ink); }
   .filter[aria-pressed=true] { background: var(--tint); color: var(--accent); }
@@ -116,8 +116,8 @@ html[data-theme=light] {
   .entry-list { border-block: 1px solid var(--line); }
   .card { --section: var(--accent); display: grid; grid-template-columns: auto 1fr 6rem 5rem auto; align-items: center; gap: 1.3rem; padding: 1.15rem .65rem; }
   .card + .card { border-top: 1px solid var(--line); }
-  .card[data-section=Questions] { --section: var(--warm); }
-  .card[data-section=Blueprint] { --section: var(--positive); }
+  .card[data-section=questions] { --section: var(--warm); }
+  .card[data-section=blueprint] { --section: var(--positive); }
   .card:hover, .issue-list a:hover { background: var(--surface); }
   .entry-title { display: grid; gap: .14rem; }
   .entry-title strong { font-size: 1.03rem; font-weight: 690; letter-spacing: -.02em; line-height: 1.45; }

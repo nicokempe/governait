@@ -1,22 +1,32 @@
 import tailwindcss from '@tailwindcss/vite'
 
+const siteUrl = 'https://governait.nke.workers.dev'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-14',
   devtools: { enabled: false },
-  modules: ['@nuxt/content', 'nuxt-charts', '@nuxtjs/seo'],
+  modules: ['@nuxt/content', 'nuxt-charts', '@nuxtjs/i18n', '@nuxtjs/seo'],
+  i18n: {
+    baseUrl: siteUrl,
+    defaultLocale: 'en',
+    strategy: 'prefix_except_default',
+    detectBrowserLanguage: false,
+    locales: [
+      { code: 'en', language: 'en', name: 'English', files: ['en.json', 'lab/en.json'] },
+      { code: 'de', language: 'de', name: 'Deutsch', files: ['de.json', 'lab/de.json'] },
+    ],
+  },
   nuxtCharts: { include: ['DonutChart', 'LineChart'], global: false },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   content: { experimental: { sqliteConnector: 'native' } },
   site: {
-    url: 'https://governait.nke.workers.dev',
+    url: siteUrl,
     name: 'GOVERNAIT',
-    description: 'An open research project exploring how Germany works and how we would rebuild it.',
     defaultLocale: 'en',
   },
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
       link: [{ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     },
   },
@@ -27,7 +37,7 @@ export default defineNuxtConfig({
     prerender: {
       failOnError: true,
       crawlLinks: true,
-      routes: ['/sitemap.xml', '/robots.txt', '/research.json'],
+      routes: ['/sitemap.xml', '/robots.txt', '/research.json', '/de/research.json', '/de'],
     },
   },
   typescript: { strict: true },
