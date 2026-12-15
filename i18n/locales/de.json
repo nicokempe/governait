@@ -1,0 +1,192 @@
+{
+  "sections": {
+    "atlas": {
+      "title": "Atlas",
+      "intro": "Wer hält Deutschland am Laufen? Der Atlas zeigt Zuständigkeiten, Personal und Geldflüsse."
+    },
+    "questions": {
+      "title": "Fragen",
+      "intro": "Welche Alternativen gibt es? Wir vergleichen Vorschläge, prüfen die Belege und hinterfragen die naheliegende Lösung."
+    },
+    "blueprint": {
+      "title": "Staatsentwurf",
+      "intro": "Unser Entwurf für Deutschland wächst mit jeder Untersuchung. Alle Reformen müssen zur selben Verfassung, denselben Institutionen und einem gemeinsamen Haushalt passen."
+    }
+  },
+  "groups": {
+    "power": "Staat & Recht",
+    "economy": "Geld & Arbeit",
+    "society": "Mensch & Gesellschaft",
+    "systems": "Infrastruktur & Welt"
+  },
+  "topics": {
+    "constitution-democracy": {
+      "title": "Verfassung & Demokratie",
+      "question": "Wo endet die Entscheidungsfreiheit bei einem Volksentscheid, wo beginnt der Schutz durch die Verfassung?"
+    },
+    "public-administration-integrity": {
+      "title": "Verwaltung & Integrität",
+      "question": "Welche Schritte könnte man bei der Verlängerung eines Ausweises streichen?"
+    },
+    "justice-public-safety": {
+      "title": "Justiz & öffentliche Sicherheit",
+      "question": "Woran messen wir den Erfolg einer Freiheitsstrafe?"
+    },
+    "public-finance-taxation": {
+      "title": "Staatsfinanzen & Steuern",
+      "question": "Welche Steuern könnte Deutschland zusammenlegen und wer würde mehr zahlen?"
+    },
+    "markets-money": {
+      "title": "Märkte & Geld",
+      "question": "Wann sollten Preise, staatliche Planung oder beides über Investitionen entscheiden?"
+    },
+    "work-enterprise": {
+      "title": "Arbeit & Unternehmen",
+      "question": "Wer sollte das Risiko tragen, wenn die Nachfrage nach Arbeitskräften sinkt?"
+    },
+    "families-migration-protection": {
+      "title": "Familien, Migration & soziale Sicherung",
+      "question": "Was hindert Menschen daran, so viele Kinder zu bekommen, wie sie sich wünschen?"
+    },
+    "health-care": {
+      "title": "Gesundheit & Pflege",
+      "question": "Wer bezahlt die Pflege, wenn Angehörige nicht helfen können?"
+    },
+    "education-research": {
+      "title": "Bildung & Forschung",
+      "question": "Wann sollten sich Kinder für unterschiedliche Bildungswege entscheiden?"
+    },
+    "culture-media-civil-society": {
+      "title": "Kultur, Medien & Zivilgesellschaft",
+      "question": "Wie bleiben öffentliche Medien unabhängig von ihren Geldgebern?"
+    },
+    "housing-infrastructure-mobility": {
+      "title": "Wohnen, Infrastruktur & Mobilität",
+      "question": "Wer bezahlt die Instandhaltung, wenn die Bauförderung ausläuft?"
+    },
+    "energy-climate-resources": {
+      "title": "Energie, Klima & Ressourcen",
+      "question": "Wie verteilen wir knappes Wasser in einer Dürre?"
+    },
+    "foreign-affairs-defence-resilience": {
+      "title": "Außenpolitik, Verteidigung & Krisenvorsorge",
+      "question": "Wer sollte unter welchen Bedingungen zur Krisenvorsorge beitragen?"
+    }
+  },
+  "chapters": {
+    "foundations": "Rechte & Pflichten",
+    "representation": "Parlament",
+    "administration": "Verwaltung",
+    "justice": "Justiz & Sicherheit",
+    "public-finance": "Steuern & Haushalt",
+    "economy": "Wirtschaft & Arbeit",
+    "protection": "Gesundheit & Soziales",
+    "learning": "Bildung & Kultur",
+    "delivery": "Wohnen, Energie & Verkehr",
+    "international": "Außenpolitik & Krisenvorsorge",
+    "further-proposals": "Weitere Vorschläge"
+  },
+  "issues": {
+    "issue13": "Wann sollte ein gebrochenes Wahlversprechen eine gerichtliche Prüfung oder Amtsenthebung auslösen?",
+    "issue8": "Würde eine Änderung der parlamentarischen Immunität die Rechenschaftspflicht stärken?",
+    "issue9": "Sollte die Wirtschaftsleistung Einfluss auf die Sitzverteilung haben?",
+    "issue6": "Wie klein dürfte der Bundestag sein, um die Wähler noch angemessen zu vertreten?",
+    "issue7": "Sollte Deutschland die Diäten senken und begrenzen?",
+    "issue10": "Wie kann der Bundestag wiederholte unentschuldigte Fehlzeiten reduzieren?",
+    "issue4": "Welche Ausgaben sollte Deutschland vor einer Steuererhöhung auf Einsparungen prüfen?",
+    "issue3": "Wie lässt sich die Auswahl an Autobahnraststätten vergrößern?",
+    "issue5": "Können unabhängige Prognosen unrealistische Angebote für Bauprojekte aufdecken?"
+  },
+  "common": {
+    "home": "Übersicht",
+    "skip": "Zum Inhalt",
+    "data": "Offene Daten",
+    "notice": "KI hilft bei der Recherche und beim Schreiben. Wir prüfen die Argumentation und achten auf grobe Fehler. Wir können Richtigkeit und Vollständigkeit nicht garantieren. Prüfe die Originalquellen, bevor du dich auf eine Aussage verlässt.",
+    "sources": "Quellen",
+    "count": "{count} Quelle | {count} Quellen",
+    "missing": "Seite nicht gefunden",
+    "error": "Seite nicht verfügbar",
+    "return": "Zur Startseite",
+    "continue": "Weiterlesen",
+    "correction": "Korrektur vorschlagen",
+    "assisted": "Recherche mit KI",
+    "onPage": "Auf dieser Seite",
+    "jump": "Zum Abschnitt",
+    "charts": "Daten"
+  },
+  "nav": {
+    "brand": "GOVERNAIT Startseite",
+    "main": "Hauptnavigation",
+    "explore": "Recherche & Werkzeuge",
+    "resources": "Zum Projekt",
+    "queue": "Offene Recherchen",
+    "suggest": "Thema vorschlagen",
+    "source": "GitHub-Repository",
+    "open": "Navigation öffnen",
+    "close": "Navigation schließen",
+    "toggle": "Seitenleiste umschalten",
+    "breadcrumb": "Seitenpfad",
+    "light": "Hellen Modus verwenden",
+    "dark": "Dunklen Modus verwenden",
+    "language": "Sprache wechseln",
+    "group": "Kapitel des Staatsentwurfs",
+    "toggleRules": "Regelungen zu „{title}“ anzeigen",
+    "skipRules": "Alle Regelungen",
+    "menu": "Navigation"
+  },
+  "search": {
+    "short": "Suchen",
+    "title": "Recherche durchsuchen",
+    "label": "Beiträge und Themen durchsuchen",
+    "close": "Suche schließen",
+    "hint": "Beiträge, Kapitel und Themen durchsuchen …",
+    "empty": "Keine Treffer. Versuche es mit „Geld“, „Schule“ oder „Regierung“.",
+    "topic": "Themenbereich",
+    "decision": "Offene Frage",
+    "lab": "Projektkosten simulieren",
+    "keywords": "Kosten Schätzung Risiko Bau Vertrag Vergabe Überschreitung Fristen"
+  },
+  "home": {
+    "title": "Deutschland neu gedacht.",
+    "description": "Ein offenes Forschungsprojekt darüber, wie Deutschland funktioniert und wie wir den Staat neu aufbauen würden.",
+    "kicker": "Gesunder Menschenverstand auf dem Prüfstand",
+    "country": "Deutschland",
+    "slogan": "neu gedacht.",
+    "intro": "Wenn wir den deutschen Staat von Grund auf neu gestalten könnten, was würden wir behalten, verändern oder abschaffen?",
+    "blueprint": "Zum Staatsentwurf",
+    "atlas": "Atlas erkunden",
+    "alt": "Das Reichstagsgebäude in Berlin",
+    "library": "Beiträge",
+    "filter": "Beiträge filtern",
+    "all": "Alle",
+    "more": "Mehr Beiträge anzeigen",
+    "progress": "{shown} von {total} Beiträgen"
+  },
+  "research": {
+    "label": "Recherche",
+    "areas": "Themenbereiche",
+    "intro": "Jeder Bereich beginnt mit einer Frage. Lies die bisherigen Ergebnisse oder verfolge einen Vorschlag auf GitHub.",
+    "suggest": "Frage vorschlagen",
+    "queue": "Zu den offenen Fragen im Staatsentwurf"
+  },
+  "guide": {
+    "label": "Deutschland / Arbeitsfassung",
+    "intro": "Wie soll der Staat in den einzelnen Bereichen funktionieren? Jedes Kapitel erklärt den Grundentwurf. Die zugehörigen Regelungen zeigen, wie er im Einzelfall greift.",
+    "mode": "Ansicht wählen",
+    "chapters": "Kapitel",
+    "rules": "Regelungen",
+    "index": "Index",
+    "summary": "{chapters} Kapitel · {proposals} Vorschläge",
+    "details": "{count} Regelung | {count} Regelungen",
+    "tracker": "Offene Fragen",
+    "trackerText": "Diese Fragen bleiben zur Diskussion offen. Auf GitHub findest du Belege und ausstehende Prüfungen.",
+    "order": "Lesereihenfolge im Staatsentwurf",
+    "position": "{position} von {total}",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "continue": "Weiter",
+    "review": "Belege zu Frage {number} prüfen",
+    "all": "Alle Bereiche",
+    "filter": "Themenbereich auswählen"
+  }
+}

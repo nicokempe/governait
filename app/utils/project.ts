@@ -1,39 +1,34 @@
 import { sections, subjects } from '#shared/subjects'
+import { contentPath } from '#shared/paths'
+
+export { contentPath, dataIndex } from '#shared/paths'
 
 export const repositoryUrl = 'https://github.com/nicokempe/governait'
-export const accuracyNotice = 'AI helps research and write these articles. Review focuses on the reasoning and obvious errors. We cannot guarantee accuracy or completeness. Check the original sources before relying on a claim.'
-
-export function subjectTitle(id: string): string {
-  return subjects.find(subject => subject.id === id)?.title ?? id
-}
-
-/** Static hosts may serve a directory URL for a slashless content path. */
-export function contentPath(path: string): string {
-  return path.replace(/\/$/, '') || '/'
-}
-
-export function sectionFor(path: string) {
-  return Object.entries(sections).find(([key]) => path.split('/')[1] === key)?.[1]
-}
-
-export function displayDate(date: string): string {
-  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
-}
-
 export const researchQueue = repositoryUrl + '/issues?q=is%3Aissue+is%3Aopen'
 export const newResearch = repositoryUrl + '/issues/new?template=research.yml'
 export const correctionForm = repositoryUrl + '/issues/new?template=correction.yml'
+
+export function sectionFor(path: string) {
+  return Object.values(sections).find(key => contentPath(path).split('/')[1] === key)
+}
+
+export function displayDate(date: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
+}
+
 export const siteLinks = [
-  { path: '/', name: 'Overview', icon: 'overview' },
-  { path: '/blueprint', name: sections.blueprint.title, icon: 'blueprint' },
-  { path: '/atlas', name: sections.atlas.title, icon: 'atlas' },
-  { path: '/questions', name: sections.questions.title, icon: 'questions' },
-  { path: '/lab', name: 'Policy lab', icon: 'lab' },
+  { path: '/', key: 'common.home', icon: 'overview' },
+  { path: '/blueprint', key: 'sections.blueprint.title', icon: 'blueprint' },
+  { path: '/atlas', key: 'sections.atlas.title', icon: 'atlas' },
+  { path: '/questions', key: 'sections.questions.title', icon: 'questions' },
+  { path: '/lab', key: 'lab.name', icon: 'lab' },
 ] as const
 
-/** Ordered subject groups for the sidebar and the Atlas. */
-export const subjectGroups = [...new Set(subjects.map(subject => subject.group))].map((name, index) => ({
-  name,
-  icon: (['bank', 'money', 'people', 'world'] as const)[index] ?? ('atlas' as const),
-  topics: subjects.filter(subject => subject.group === name),
-} as const))
+const groupIcons = { power: 'bank', economy: 'money', society: 'people', systems: 'world' } as const
+
+/** Ordered groups shared by the sidebar, the Blueprint and the Atlas. */
+export const subjectGroups = [...new Set(subjects.map(subject => subject.group))].map(id => ({
+  id,
+  icon: groupIcons[id],
+  topics: subjects.filter(subject => subject.group === id),
+}))

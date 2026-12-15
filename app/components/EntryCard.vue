@@ -2,6 +2,7 @@
 import type { EntriesCollectionItem } from '@nuxt/content'
 import { sections } from '#shared/subjects'
 
+const { t } = useI18n()
 const { entry } = defineProps<{ entry: Pick<EntriesCollectionItem, 'title' | 'path' | 'subject' | 'summary' | 'sources'> }>()
 const section = computed(() => sectionFor(entry.path))
 const icon = computed(() => {
@@ -14,14 +15,14 @@ const icon = computed(() => {
 </script>
 
 <template>
-  <NuxtLink :to="entry.path" class="card group" :data-section="section?.title">
+  <NuxtLinkLocale :to="entry.path" class="card group" :data-section="section">
     <span class="entry-icon"><SiteIcon :name="icon" /></span>
     <span class="entry-title">
       <strong>{{ entry.title }}</strong>
-      <span>{{ subjectTitle(entry.subject) }}</span>
+      <span>{{ t('topics.' + entry.subject + '.title') }}</span>
     </span>
-    <span class="card-category">{{ section?.title }}</span>
-    <span class="source-count">{{ entry.sources.length }} {{ entry.sources.length === 1 ? 'source' : 'sources' }}</span>
+    <span class="card-category">{{ t('sections.' + section + '.title') }}</span>
+    <span class="source-count">{{ t('common.count', entry.sources.length) }}</span>
     <SiteIcon name="chevron" class="text-muted group-hover:text-blue" />
-  </NuxtLink>
+  </NuxtLinkLocale>
 </template>

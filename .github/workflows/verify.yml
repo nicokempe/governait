@@ -25,8 +25,28 @@ jobs:
         run: |
           git diff --raw --no-renames --no-abbrev "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/changes"
           test -s "$RUNNER_TEMP/changes"
-          if grep -Ev '^:(000000|100644) 100644 [0-9a-f]+ [0-9a-f]+ [AM][[:space:]]content/(atlas|questions|blueprint)/[a-z0-9]+(-[a-z0-9]+)*\.md$' "$RUNNER_TEMP/changes"; then
+          if grep -Ev '^:(000000|100644) 100644 [0-9a-f]+ [0-9a-f]+ [AM][[:space:]]content/(de/)?(atlas|questions|blueprint)/[a-z0-9]+(-[a-z0-9]+)*\.md$' "$RUNNER_TEMP/changes"; then
             echo "Research PRs may only add or update regular Markdown articles."
+            exit 1
+          fi
+      - name: Require paired English and German article changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          # The migration adds German translations to existing English articles.
+          base_collection=$(git ls-tree -d --name-only "$BASE_SHA" -- content/de)
+          if test -z "$base_collection"; then
+            echo "No German collection on the base branch. Checking final article pairs only."
+            exit 0
+          fi
+          git diff --name-only --no-renames "$BASE_SHA...$HEAD_SHA" -- content/ > "$RUNNER_TEMP/articles"
+          sed -E 's#^content/(de/)?##' "$RUNNER_TEMP/articles" | sort | uniq -u > "$RUNNER_TEMP/unpaired"
+          if test -s "$RUNNER_TEMP/unpaired"; then
+            echo "Update both languages in the same PR for each of these articles:"
+            cat "$RUNNER_TEMP/unpaired"
             exit 1
           fi
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6

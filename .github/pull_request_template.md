@@ -1,7 +1,7 @@
 ## Decision for the reviewer
 
 <!-- In two sentences, what should change? Which claim or assumption deserves the closest look? -->
-- Article or page, purpose and related issue (Refs #number). Note any outstanding evaluation criteria.
+- English and German article or page paths, purpose and related issue (Refs #number). Note any outstanding evaluation criteria.
 - Why now, and which of the five priorities matters most
 - Mode (directed, discovery or maintenance). For discovery, name the runner-up and why it can wait.
 
@@ -18,10 +18,11 @@
 <!-- Tick completed checks only. Include specific failures or checks deferred to CI. -->
 - [ ] Read the underlying sources and checked decisive claims and calculations
 - [ ] Separated current rules, assumptions and proposed changes
+- [ ] Updated both language editions in this PR and compared claims, caveats, sources and figures
 - [ ] Inspected the complete diff and kept it within scope
 - [ ] Content validation and tests passed
 - [ ] Type checking and static generation passed
-- [ ] Verified the rendered page, links and any visualisation
+- [ ] Verified the rendered page, links and any visualisation in both languages
 
 ## Human review
 

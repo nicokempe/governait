@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const { items } = defineProps<{ items: { id: string, text: string }[] }>()
 const current = ref('')
 const menu = useTemplateRef('menu')
@@ -34,13 +35,13 @@ function close() {
 <template>
   <aside class="page-outline">
     <details ref="menu">
-      <summary><SiteIcon name="list" /> On this page <SiteIcon name="chevron" /></summary>
-      <nav aria-label="Jump to section">
+      <summary><SiteIcon name="list" /> {{ t('common.onPage') }} <SiteIcon name="chevron" /></summary>
+      <nav :aria-label="t('common.jump')">
         <a v-for="item in items" :key="item.id" :href="'#' + item.id" @click="close">{{ item.text }}</a>
       </nav>
     </details>
-    <nav class="page-outline-desktop" aria-label="On this page">
-      <p class="eyebrow">On this page</p>
+    <nav class="page-outline-desktop" :aria-label="t('common.onPage')">
+      <p class="eyebrow">{{ t('common.onPage') }}</p>
       <a v-for="item in items" :key="item.id" :href="'#' + item.id" :aria-current="current === item.id ? 'location' : undefined">{{ item.text }}</a>
     </nav>
   </aside>

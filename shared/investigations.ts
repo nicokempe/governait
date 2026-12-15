@@ -1,16 +1,14 @@
-import type { subjects } from './subjects.ts'
+import { subjects } from './subjects.ts'
 
 type Subject = typeof subjects[number]['id']
 type Investigation = {
   id: number
   subject: Subject
-  question: string
   path: string
 }
 
 type Chapter = {
   id: string
-  title: string
   overview: string
   subjects: Subject[]
   items: (string | Investigation)[]
@@ -19,63 +17,63 @@ type Chapter = {
 /** Overview first, then specific rules. Explicit placements take priority over subject defaults. */
 export const chapterPlan: Chapter[] = [
   {
-    id: 'foundations', title: 'Rights & duties', overview: '/blueprint/purpose-of-the-state',
+    id: 'foundations', overview: '/blueprint/purpose-of-the-state',
     subjects: ['constitution-democracy'],
     items: [
-      { id: 13, subject: 'constitution-democracy', path: '/blueprint/election-promises', question: 'When should a broken campaign pledge lead to court review or removal?' },
-      { id: 8, subject: 'justice-public-safety', path: '/blueprint/parliamentary-immunity', question: 'Would changing parliamentary immunity improve accountability?' },
+      { id: 13, subject: 'constitution-democracy', path: '/blueprint/election-promises' },
+      { id: 8, subject: 'justice-public-safety', path: '/blueprint/parliamentary-immunity' },
     ],
   },
   {
-    id: 'representation', title: 'Parliament', overview: '/blueprint/parliamentary-system',
+    id: 'representation', overview: '/blueprint/parliamentary-system',
     subjects: [],
     items: [
-      { id: 9, subject: 'constitution-democracy', path: '/blueprint/equal-votes', question: 'Should economic performance influence seat allocation?' },
-      { id: 6, subject: 'constitution-democracy', path: '/blueprint/parliament-size', question: 'How small could the Bundestag be and still represent voters?' },
-      { id: 7, subject: 'public-administration-integrity', path: '/blueprint/parliamentary-pay', question: 'Should Germany cut and cap parliamentary pay?' },
-      { id: 10, subject: 'constitution-democracy', path: '/questions/parliamentary-attendance', question: 'How can Parliament reduce repeated unjustified absences?' },
+      { id: 9, subject: 'constitution-democracy', path: '/blueprint/equal-votes' },
+      { id: 6, subject: 'constitution-democracy', path: '/blueprint/parliament-size' },
+      { id: 7, subject: 'public-administration-integrity', path: '/blueprint/parliamentary-pay' },
+      { id: 10, subject: 'constitution-democracy', path: '/questions/parliamentary-attendance' },
     ],
   },
   {
-    id: 'administration', title: 'Public services', overview: '/blueprint/public-services',
+    id: 'administration', overview: '/blueprint/public-services',
     subjects: ['public-administration-integrity'], items: [],
   },
   {
-    id: 'justice', title: 'Justice & safety', overview: '/blueprint/justice-and-safety',
+    id: 'justice', overview: '/blueprint/justice-and-safety',
     subjects: ['justice-public-safety'], items: [],
   },
   {
-    id: 'public-finance', title: 'Taxes & budget', overview: '/blueprint/revenue-and-budget',
+    id: 'public-finance', overview: '/blueprint/revenue-and-budget',
     subjects: ['public-finance-taxation'],
     items: [
-      { id: 4, subject: 'public-finance-taxation', path: '/blueprint/spending-review', question: 'Which spending cuts should Germany consider before raising taxes?' },
+      { id: 4, subject: 'public-finance-taxation', path: '/blueprint/spending-review' },
       '/atlas/every-100-euros',
     ],
   },
   {
-    id: 'economy', title: 'Markets & work', overview: '/blueprint/economic-model',
+    id: 'economy', overview: '/blueprint/economic-model',
     subjects: ['markets-money', 'work-enterprise'],
     items: [
-      { id: 3, subject: 'markets-money', path: '/blueprint/motorway-concessions', question: 'Can motorway service areas offer more choice?' },
+      { id: 3, subject: 'markets-money', path: '/blueprint/motorway-concessions' },
     ],
   },
   {
-    id: 'protection', title: 'Health & welfare', overview: '/blueprint/social-protection',
+    id: 'protection', overview: '/blueprint/social-protection',
     subjects: ['families-migration-protection', 'health-care'], items: [],
   },
   {
-    id: 'learning', title: 'Education & culture', overview: '/blueprint/learning-and-culture',
+    id: 'learning', overview: '/blueprint/learning-and-culture',
     subjects: ['education-research', 'culture-media-civil-society'], items: ['/questions/school-funding'],
   },
   {
-    id: 'delivery', title: 'Land & utilities', overview: '/blueprint/land-energy-and-water',
+    id: 'delivery', overview: '/blueprint/land-energy-and-water',
     subjects: ['housing-infrastructure-mobility', 'energy-climate-resources'],
     items: [
-      { id: 5, subject: 'housing-infrastructure-mobility', path: '/blueprint/project-forecasts', question: 'Can independent forecasts expose unrealistic project bids?' },
+      { id: 5, subject: 'housing-infrastructure-mobility', path: '/blueprint/project-forecasts' },
     ],
   },
   {
-    id: 'international', title: 'Foreign affairs', overview: '/blueprint/international-cooperation',
+    id: 'international', overview: '/blueprint/international-cooperation',
     subjects: ['foreign-affairs-defence-resilience'], items: [],
   },
 ]
@@ -94,8 +92,9 @@ export function articleSubjects(entry: Article): string[] {
 export function buildBlueprint<Entry extends { path: string, subject?: string, proposal?: string | null }>(entries: Entry[]) {
   const available = new Map(entries.filter(entry => entry.proposal || entry.path.startsWith('/blueprint/'))
     .map(entry => [entry.path, entry]))
-  const chapters = chapterPlan.map(({ id, title, overview, items }) => ({
-    id, title,
+  const chapters = chapterPlan.map(({ id, overview, items, subjects: areas }) => ({
+    id,
+    group: subjects.find(subject => subject.id === (areas[0] ?? 'constitution-democracy'))?.group ?? 'power',
     overviewPath: available.has(overview) ? overview : null,
     entries: [overview, ...items].flatMap(item => {
       const path = typeof item === 'string' ? item : item.path
@@ -105,7 +104,7 @@ export function buildBlueprint<Entry extends { path: string, subject?: string, p
       return [entry]
     }),
   }))
-  const fallback = { id: 'further-proposals', title: 'Further proposals', overviewPath: null, entries: [] as Entry[] }
+  const fallback = { id: 'further-proposals', group: 'systems', overviewPath: null, entries: [] as Entry[] }
   for (const entry of [...available.values()].sort((first, second) => first.path.localeCompare(second.path))) {
     const index = chapterPlan.findIndex(chapter => chapter.subjects.some(subject => subject === entry.subject))
     const destination = chapters[index] ?? fallback
