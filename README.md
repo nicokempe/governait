@@ -43,4 +43,8 @@ After a verified build, check the packaging without changing traffic.
 npm exec -- cf deploy .output/public --dry-run
 ```
 
-Deploy reviewed revisions from main with `npm run deploy` in an authenticated Cloudflare session targeting the correct account. The command verifies and rebuilds before uploading. CI only runs checks and the dry run. A merge alone does not publish to production.
+The [Verify workflow](.github/workflows/verify.yml) runs the checks and dry run on pull requests. A push to `main` also deploys that same build with `npm exec -- cf deploy --prebuilt`. Production runs are serialized. Before uploading, the workflow checks the current branch tip so rerunning an old build cannot roll back the site.
+
+In [Actions settings](https://github.com/nicokempe/governait/settings/secrets/actions), set the repository variable `CLOUDFLARE_ACCOUNT_ID` for the account that owns `nke.workers.dev` and the Actions secret `CLOUDFLARE_API_TOKEN` for a dedicated token with the Individual Workers Editor role on `governait`. Only the publish step receives the token. Keep Cloudflare Git builds disabled to avoid two publishers.
+
+Failed verification leaves production unchanged. If deployment fails, check the active version in Cloudflare, correct the settings and rerun Verify on the current `main` commit. To revert a release, merge a revert PR. Reserve `npm run deploy` for manual recovery from a verified checkout of `main` with the correct Cloudflare account selected.
