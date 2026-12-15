@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { investigations } from '#shared/investigations'
+import { articleSubjects, chapterPlan, investigations } from '#shared/investigations'
 import { subjects } from '#shared/subjects'
 
 const route = useRoute()
 const { data: entries } = await useResearch()
 const menu = useTemplateRef('menu')
+const mobileNavigation = useTemplateRef('mobileNavigation')
 const search = useTemplateRef('search')
 const field = useTemplateRef('field')
 const term = ref('')
@@ -15,11 +16,12 @@ const article = computed(() => entries.value.find(item => item.path === contentP
 const results = computed(() => {
   const words = term.value.trim().toLowerCase().split(/\s+/)
   const pages = entries.value.map(item => {
+    const chapter = chapterPlan.find(candidate => candidate.overview === item.path)
     const issue = investigations.find(issue => issue.path === item.path)
     const keywords = issue ? ['#' + issue.id, issue.question] : []
     return {
       path: item.path, title: item.title, group: sectionFor(item.path)?.title,
-      text: [item.summary, item.description, item.proposal, subjectTitle(item.subject), ...keywords].join(' '),
+      text: [item.summary, item.description, item.proposal, ...articleSubjects(item).map(subjectTitle), chapter?.title, ...keywords].join(' '),
     }
   })
   const topics = subjects.map(topic => ({ path: '/atlas#' + topic.id, title: topic.title, group: 'Policy area', text: topic.question }))
@@ -37,6 +39,10 @@ function toggleTheme() {
   const theme = light.value ? 'light' : 'dark'
   document.documentElement.dataset.theme = theme
   try { localStorage.setItem('governait-theme', theme) } catch { /* Browser storage is optional. */ }
+}
+function openMenu() {
+  menu.value?.showModal()
+  mobileNavigation.value?.revealCurrent()
 }
 function openSearch() {
   menu.value?.close()
@@ -73,7 +79,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
     <SideNavigation @search="openSearch" />
   </aside>
   <header class="topbar">
-    <button class="icon-button mobile-only" aria-label="Open navigation" @click="menu?.showModal()"><SiteIcon name="menu" /></button>
+    <button class="icon-button mobile-only" aria-label="Open navigation" @click="openMenu"><SiteIcon name="menu" /></button>
     <button class="icon-button desktop-only" aria-controls="sidebar" :aria-expanded="!collapsed" aria-label="Toggle sidebar" @click="collapsed = !collapsed"><SiteIcon name="panel" /></button>
     <NuxtLink v-if="collapsed" to="/" class="brand desktop-only">GOVERN<span class="text-blue">AI</span>T</NuxtLink>
     <NuxtLink to="/" class="brand mobile-only">GOVERN<span class="text-blue">AI</span>T</NuxtLink>
@@ -96,7 +102,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
     </a>
   </header>
   <dialog ref="menu" class="mobile-menu" aria-label="Navigation" @click.self="menu?.close()">
-    <SideNavigation @navigate="menu?.close()" @search="openSearch">
+    <SideNavigation ref="mobileNavigation" @navigate="menu?.close()" @search="openSearch">
       <button class="icon-button" aria-label="Close navigation" @click="menu?.close()"><SiteIcon name="close" /></button>
     </SideNavigation>
   </dialog>

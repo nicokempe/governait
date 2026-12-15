@@ -6,6 +6,9 @@ import { investigations } from '../shared/investigations.ts'
 const output = path => readFileSync('.output/public/' + path, 'utf8')
 const { entries, sections, subjects, blueprint, investigations: publicQuestions } = JSON.parse(output('research.json'))
 const order = blueprint.flatMap(chapter => chapter.paths)
+for (const chapter of blueprint) {
+  if (chapter.overviewPath !== null) assert.equal(chapter.paths[0], chapter.overviewPath, 'Chapter overview must come first')
+}
 const proposed = entries.filter(entry => entry.proposal || entry.path.startsWith('/blueprint/'))
 assert.deepEqual([...order].sort(), proposed.map(item => item.path).sort(), 'Each proposal must appear exactly once')
 assert.ok(blueprint.every(chapter => chapter.paths.length), 'Empty Blueprint chapter')
@@ -107,6 +110,15 @@ for (const path of routes) {
     for (const issue of investigations) {
       assert.ok(html.includes('/issues/' + issue.id + '"'), 'Missing issue #' + issue.id + ' on ' + path)
       if (path === '/blueprint') assert.ok(ids.includes('issue-' + issue.id), 'Missing issue target #' + issue.id)
+    }
+  }
+  if (path === '/atlas') {
+    for (const article of entries) {
+      assert.equal(article.subjects[0], article.subject, 'Primary subject must come first')
+      for (const subject of article.subjects) {
+        const area = html.split('id="' + subject + '"')[1]?.split('</section>')[0]
+        assert.ok(area?.includes('href="' + article.path + '"'), 'Missing Atlas link for ' + subject + ' to ' + article.path)
+      }
     }
   }
   if (!entry) continue

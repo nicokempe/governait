@@ -1,7 +1,7 @@
 import { buildBlueprint } from '#shared/investigations'
 import type { EntriesCollectionItem } from '@nuxt/content'
 
-type ListedEntry = Pick<EntriesCollectionItem, 'path' | 'title' | 'proposal'>
+type ListedEntry = Pick<EntriesCollectionItem, 'path' | 'title' | 'proposal' | 'subject'>
 
 function breadcrumbs(...items: { name: string, item: string }[]) {
   return defineBreadcrumb({ itemListElement: [{ name: 'Home', item: '/' }, ...items] })

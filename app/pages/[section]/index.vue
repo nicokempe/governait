@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { sections } from '#shared/subjects'
-import { investigations } from '#shared/investigations'
+import { articleSubjects, investigations } from '#shared/investigations'
 
 const route = useRoute()
 const section = sectionFor(route.path)
@@ -31,7 +31,7 @@ useSeoMeta({ title: section.title, description: section.intro, ogTitle: section.
             <section v-for="subject in group.topics" :class="{ 'anchor-selected': activeAnchor === subject.id }" :id="subject.id" :key="subject.id">
               <h4 class="font-bold"><a :href="'#' + subject.id">{{ subject.title }}</a></h4>
               <p class="text-muted">{{ subject.question }}</p>
-              <NuxtLink v-for="entry in entries.filter(item => item.subject === subject.id)" :key="entry.path" :to="entry.path" class="block text-blue text-sm mt-2">{{ entry.title }} <SiteIcon name="forward" /></NuxtLink>
+              <NuxtLink v-for="entry in entries.filter(item => articleSubjects(item).includes(subject.id))" :key="entry.path" :to="entry.path" class="block text-blue text-sm mt-2">{{ entry.title }} <SiteIcon name="forward" /></NuxtLink>
               <a v-for="item in investigations.filter(issue => issue.subject === subject.id)" :key="item.id" :href="repositoryUrl + '/issues/' + item.id" class="block text-sm mt-2 text-muted">#{{ item.id }} · {{ item.question }} <ArrowOut /></a>
               <a :href="newResearch" class="inline-flex items-center gap-1 mt-2 text-blue text-sm"><SiteIcon name="plus" /> Suggest a question</a>
             </section>
