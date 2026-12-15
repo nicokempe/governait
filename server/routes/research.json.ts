@@ -1,4 +1,4 @@
-import { buildBlueprint, investigations } from '../../shared/investigations'
+import { articleSubjects, buildBlueprint, investigations } from '../../shared/investigations'
 import { queryCollection } from '@nuxt/content/server'
 import { sections, subjects } from '../../shared/subjects'
 
@@ -10,10 +10,15 @@ export default defineEventHandler(async (event) => {
   const blueprint = buildBlueprint(entries).map(chapter => ({
     id: chapter.id,
     title: chapter.title,
+    overviewPath: chapter.overviewPath,
     paths: chapter.entries.map(entry => entry.path),
   }))
   const questions = investigations.map(({ path, ...issue }) => ({
     ...issue, path: entries.some(entry => entry.path === path) ? path : null,
   }))
-  return { version: 1, sections, subjects, entries, blueprint, investigations: questions }
+  return {
+    version: 1, sections, subjects,
+    entries: entries.map(entry => ({ ...entry, subjects: articleSubjects(entry) })),
+    blueprint, investigations: questions,
+  }
 })

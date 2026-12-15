@@ -36,7 +36,7 @@
   --action: #94c2ff;
   --action-ink: #0b213f;
   --tint: color-mix(in srgb, var(--accent) 11%, transparent);
-  --nav-width: 16.25rem;
+  --nav-width: 15rem;
   --bar-height: 4.25rem;
 }
 
@@ -86,7 +86,7 @@ html[data-theme=light] {
   .skip { position: absolute; top: -10rem; padding: 1rem; background: var(--surface); z-index: 20; }
   .skip:focus { top: 1rem; left: 1rem; }
   .icon { width: 1.15rem; height: 1.15rem; display: inline-block; vertical-align: middle; flex-shrink: 0; }
-  .eyebrow, .nav-label { font: 750 .68rem/1.5 Manrope, system-ui, sans-serif; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+  .eyebrow { font: 750 .68rem/1.5 Manrope, system-ui, sans-serif; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
   .page { padding-block: clamp(2.4rem,4vw,4rem) 4rem; }
   .page-title, .title { line-height: 1.15; font-weight: 720; letter-spacing: -.042em; text-wrap: balance; }
   .page-title { font-size: clamp(2.25rem,3.55vw,3.35rem); margin: 1rem 0 1.25rem; }
